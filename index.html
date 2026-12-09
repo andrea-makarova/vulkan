@@ -2336,7 +2336,8 @@ window.DATA = {
     S.lang = l === 'cs' ? 'cs' : 'en';
     save(); applyDataLang(); applyLangChrome(); closeModal(); render();
   }
-  const langSwitch = () => `<span class="lang" role="group" aria-label="Language"><button class="${isCs() ? '' : 'on'}" data-action="lang" data-v="en" lang="en" aria-pressed="${!isCs()}">EN</button><button class="${isCs() ? 'on' : ''}" data-action="lang" data-v="cs" lang="cs" aria-pressed="${isCs()}">CZ</button></span>`;
+  const langSwitch = () => ''; // hidden in the page; the language is switched in the prototype controls
+  const langSwitchHtml = () => `<span class="lang" role="group" aria-label="Language"><button class="${isCs() ? '' : 'on'}" data-action="lang" data-v="en" lang="en" aria-pressed="${!isCs()}">EN</button><button class="${isCs() ? 'on' : ''}" data-action="lang" data-v="cs" lang="cs" aria-pressed="${isCs()}">CZ</button></span>`;
   applyDataLang(); applyLangChrome();
 
 
@@ -4066,6 +4067,7 @@ window.DATA = {
       <div class="demo">
         <div class="demo-head" data-action="demo-toggle"><span>PROTOTYPE CONTROLS</span><small>hide ✕</small></div>
         <div class="demo-body">
+          <div class="demo-row">Language<div class="seg">${langSwitchHtml()}</div></div>
           <div class="demo-row">User<div class="seg"><button class="${S.logged ? 'on' : ''}" data-action="set-logged" data-v="1">Logged in</button><button class="${!S.logged ? 'on' : ''}" data-action="set-logged" data-v="0">Logged out</button></div></div>
           <div class="demo-row">My questions<div class="seg"><button class="${S.hasQuestions ? 'on' : ''}" data-action="set-hasq" data-v="1">With history</button><button class="${!S.hasQuestions ? 'on' : ''}" data-action="set-hasq" data-v="0">Empty</button></div></div>
           <div class="demo-row">Health data<div class="seg"><button class="${healthFilled() ? 'on' : ''}" data-action="set-health" data-v="1">Filled</button><button class="${!healthFilled() ? 'on' : ''}" data-action="set-health" data-v="0">Empty</button></div></div>
