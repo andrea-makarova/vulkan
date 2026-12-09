@@ -3631,7 +3631,7 @@ window.DATA = {
     if (group && group.length) {
       const sel = fx.wdSel;
       const top = sel ? `<div class="wd-top"><button class="fbtn" data-action="wd-rm-sel" ${sel.length ? '' : 'disabled'}>${ic('trash', 18)} Remove selected (${sel.length})</button><button class="wd-selb" data-action="wd-sel">Done</button></div>`
-        : `<div class="wd-top"><button class="wd-selb" data-action="wd-sel">${wdCheck} Select products</button></div>`;
+        : group.length > 1 ? `<div class="wd-top"><button class="wd-selb" data-action="wd-sel">${wdCheck} Select products</button></div>` : '';
       return `<h1 class="wd-h1">${sub === 'stock' ? 'Availability watchdogs' : 'Price watchdogs'}</h1>${bar}<div class="wd-card">${top}${group.map(wdRow).join('')}</div>`;
     }
     fx.wdSel = null; fx.wdMenu = null;
