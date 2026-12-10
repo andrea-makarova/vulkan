@@ -383,6 +383,7 @@ section.ol-wrap { gap: 32px; }
 .btn-primary:hover { background: var(--green-600); }
 .modal-foot .btn-primary, .modal-foot .btn { padding: 0 20px; }
 .btn-secondary { background: linear-gradient(#fff, var(--gray-25)); border-color: var(--gray-500); color: var(--blue-700); }
+a.bk-svc { text-decoration: none; color: inherit; } a.bk-svc:hover { background: var(--gray-50); }
 .btn-secondary:hover { background: var(--gray-50); }
 .btn-blue { background: linear-gradient(var(--blue-500), var(--blue-600)); border-color: var(--blue-900); color: #fff; min-height: 52px; font-size: 18px; border-radius: 6px; padding: 0 24px; }
 .btn-link { background: none; border: 0; color: var(--blue-600); text-decoration: underline; padding: 0; min-height: 0; font-weight: 700; }
@@ -3371,10 +3372,10 @@ window.DATA = {
     ];
     return `<h1>Service reservations</h1>
       <section class="bk-sec"><div class="bk-sh"><h2>Bookings</h2><a data-go="#/account/reservations/all">All bookings</a></div><div class="bk-list">${up.map(bkRow).join('')}</div></section>
-      <section class="bk-sec"><div class="bk-sh"><h2>Procedures for you</h2><a data-action="bk-soon">All procedures</a></div>
-        <div class="bk-grid">${procs.map((p) => `<div class="bk-proc">${bkThumb(p)}<span class="bk-main"><b>${p}</b><span>${BK_SVC[p].price} Kč</span></span><button class="btn btn-secondary" data-action="bk-soon">Book</button></div>`).join('')}</div></section>
-      <section class="bk-sec"><div class="bk-sh"><h2>Your favorite pharmacies</h2><a data-action="bk-soon">All pharmacies</a></div>
-        <div class="bk-list">${favs.map((f) => `<div class="bk-fav"><div class="bk-fav-top"><div><b>${f.n}</b><div>${f.a}</div><div class="bk-ph">${ic('phone', 16)} +420 100 200 300</div></div><button class="btn btn-secondary" data-action="bk-soon">Book</button></div><div class="bk-chips">${f.t.map((t) => `<span class="bk-svc">${BK_TAG[t] ? `<img src="${BK_TAG[t]}" alt="" width="20" height="20">` : ic('pulse', 14)}${t}</span>`).join('')}</div></div>`).join('')}</div></section>`;
+      <section class="bk-sec"><div class="bk-sh"><h2>Procedures for you</h2><a href="https://rezervacie.drmax.sk/" target="_blank" rel="noopener">All procedures</a></div>
+        <div class="bk-grid">${procs.map((p) => `<div class="bk-proc">${bkThumb(p)}<span class="bk-main"><b>${p}</b><span>${BK_SVC[p].price} Kč</span></span><a class="btn btn-secondary" href="https://rezervacie.drmax.sk/" target="_blank" rel="noopener">Book</a></div>`).join('')}</div></section>
+      <section class="bk-sec"><div class="bk-sh"><h2>Your favorite pharmacies</h2><a href="https://rezervacie.drmax.sk/" target="_blank" rel="noopener">All pharmacies</a></div>
+        <div class="bk-list">${favs.map((f) => `<div class="bk-fav"><div class="bk-fav-top"><div><b>${f.n}</b><div>${f.a}</div><div class="bk-ph">${ic('phone', 16)} +420 100 200 300</div></div><a class="btn btn-secondary" href="https://rezervacie.drmax.sk/" target="_blank" rel="noopener">Book</a></div><div class="bk-chips">${f.t.map((t) => `<a class="bk-svc" href="https://rezervacie.drmax.sk/" target="_blank" rel="noopener">${BK_TAG[t] ? `<img src="${BK_TAG[t]}" alt="" width="20" height="20">` : ic('pulse', 14)}${t}</a>`).join('')}</div></div>`).join('')}</div></section>`;
   }
   function bkAll() {
     return `<h1>All bookings</h1><section class="bk-sec"><div class="bk-sh"><h2>Bookings</h2><a class="back" data-go="#/account/reservations">${ic('back', 18)} <u>Back to service reservations</u></a></div><div class="bk-list">${BOOKINGS.map(bkRow).join('')}</div></section>`;
@@ -3397,7 +3398,7 @@ window.DATA = {
     const canChange = s === 'Pending' || s === 'Confirmed';
     const acts = [];
     if (canChange) acts.push(`<button class="btn btn-danger" data-action="bk-cancel" data-id="${b.id}">${ic('x', 16)} Cancel booking</button>`, `<button class="btn btn-secondary" data-action="bk-soon">${ic('pickup', 16)} Change pharmacy</button>`, `<button class="btn btn-secondary" data-action="bk-soon">${ic('calendar', 16)} Change time</button>`);
-    acts.push(`<button class="btn btn-secondary" data-action="bk-soon">${ic('calendar', 16)} Repeat booking</button>`);
+    acts.push(`<a class="btn btn-secondary" href="https://rezervacie.drmax.sk/" target="_blank" rel="noopener">${ic('calendar', 16)} Repeat booking</a>`);
     if (canChange || b.results) acts.push(`<button class="btn btn-secondary" data-action="bk-soon">${ic('bell', 16)} Set reminder</button>`);
     const details = `${bkInfo('pickup', 'Pharmacy', `${BK_PH} - ${BK_ADDR}`, '<a data-action="bk-soon">Show on map</a>')}
       ${bkInfo('calendar', 'Date', `${bkDay(b)} ${bkDate(b)}, ${b.time}. Arrive 10 minutes earlier.`)}
