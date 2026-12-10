@@ -3161,7 +3161,7 @@ window.DATA = {
       <a ${go} style="cursor:pointer;display:block">${packshot({ color: p.c, accent: p.a })}</a>
       <a class="nm" ${go}>${p.n}</a><div class="pack">${p.pack}</div>
       <div class="price">${p.price} Kč ${p.old ? `<s>${p.old} Kč</s>` : ''}</div>
-      ${out ? `<button class="btn btn-secondary hm-notify" data-action="pdp-alert" data-k="${p.k}">${fx.alerts.some((x) => !x.off && x.k === p.k && x.type === 'stock') ? 'Watchdog is on' : 'Notify me when available'}</button><div class="stock" style="color:var(--red-600)">Temporarily unavailable</div>`
+      ${out ? `<button class="btn btn-secondary hm-notify" data-action="${fx.alerts.some((x) => !x.off && x.k === p.k && x.type === 'stock') ? 'hm-unwatch' : 'pdp-alert'}" data-k="${p.k}">${fx.alerts.some((x) => !x.off && x.k === p.k && x.type === 'stock') ? 'Watchdog is on' : 'Notify me when available'}</button><div class="stock" style="color:var(--red-600)">Temporarily unavailable</div>`
         : `<button class="btn btn-primary" data-action="reco-add" data-name="${esc(p.n)}">Add to basket</button><div class="stock">In stock online and in ${p.stock} pharmacies</div>`}<div class="kind">Dietary supplement</div></article>`; };
   const hmCarousel = (title) => `<section class="hm-sec"><h2>${title}</h2>
       <div class="hm-car"><button class="hm-arrow l" data-action="hm-scroll" data-dir="-1" aria-label="Previous">${ic('back', 18, 2.2)}</button>
@@ -3747,7 +3747,7 @@ window.DATA = {
   ];
   const rxPh = (id) => RXPH.find((p) => p.id === id);
   const rxTag = (s) => `<span class="bk-tag st-${s.toLowerCase().replace(/ /g, '-')}">${s}</span>`;
-  const rxCard = (r) => `<div class="ord-card" data-go="#/account/other/Orders/${r.id}" role="link" tabindex="0"><div class="ord-top"><div class="ord-det"><a class="ord-title">Prescription reservation - ${r.ready}</a><div class="ord-info">n. ${r.no} at ${rxPh(r.ph).n} • ${rxTag(r.st)}</div></div></div><div class="ord-top" style="gap:12px;align-items:center"><span class="ord-th"><span class="pt" style="--s:48px;display:grid;place-items:center;color:var(--green-500)">${ic('rx', 26)}</span></span></div></div>`;
+  const rxCard = (r) => `<div class="ord-card" data-go="#/account/other/Orders/${r.id}" role="link" tabindex="0"><div class="ord-top"><div class="ord-det"><a class="ord-title">Prescription reservation - ${r.ready}</a><div class="ord-info">n. ${r.no} at ${rxPh(r.ph).n} • ${rxTag(r.st)}</div></div><div class="ord-th-w"><span class="ord-th"><span class="pt" style="--s:48px;display:grid;place-items:center;color:var(--green-500)">${ic('rx', 26)}</span></span>${aimg('chev', 20)}</div></div></div>`;
   const rxStock = (p) => (fx.rxState === 'soldout' ? 'out' : p.s);
   function rxWizard() {
     const w = fx.rx, step = w.step, head = (t) => `<a class="back" data-action="${step === 1 || step === 4 ? 'rx-exit' : 'rx-back'}">${ic('back', 18)} <u>${step === 1 || step === 4 ? 'Back to orders' : 'Back'}</u></a><h1>Reserve prescription medicine</h1>${step < 4 ? `<div class="fx-steps">${['Prescription code', 'Pharmacy', 'Details'].map((l, i) => `<span class="${i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''}"><i>${i + 1 < step ? '✓' : i + 1}</i>${l}</span>`).join('')}</div>` : ''}<h2 class="h2 fx-h2">${t}</h2>`;
@@ -4262,6 +4262,7 @@ window.DATA = {
       case 'pdp-fav': toast('Added to favourites'); break;
       case 'pdp-alert': alertModal(el.dataset.k, !!el.dataset.price); break;
       case 'wd-rm': fx.alerts = fx.alerts.filter((a) => a.id !== el.dataset.k); fx.wdMenu = null; render(); toast('Alert removed'); break;
+      case 'hm-unwatch': fx.alerts = fx.alerts.filter((a) => !(a.k === el.dataset.k && a.type === 'stock')); render(); toast('Alert removed'); break;
       case 'wd-del': fx.alerts = fx.alerts.filter((a) => a.id !== el.dataset.k); closeModal(); render(); toast('Alert removed'); break;
       case 'wd-sel': fx.wdSel = fx.wdSel ? null : []; fx.wdMenu = null; render(); break;
       case 'wd-pick': { const i = fx.wdSel.indexOf(el.dataset.k); if (i < 0) fx.wdSel.push(el.dataset.k); else fx.wdSel.splice(i, 1); render(); break; }
