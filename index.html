@@ -293,7 +293,12 @@ section.ol-wrap { gap: 32px; }
 .step::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 4px solid transparent; border-top-color: var(--green-500); border-right-color: var(--green-500); transform: rotate(150deg); }
 @keyframes ring-spin { from { transform: rotate(150deg); } to { transform: rotate(510deg); } }
 .step::before { animation: ring-spin 1.1s cubic-bezier(.45, 0, .25, 1) 1 both; }
-@media (prefers-reduced-motion: reduce) { .step::before { animation: none; } }
+@property --ring { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+@keyframes ring-grow { from { --ring: 0deg; transform: rotate(0deg); } to { --ring: 360deg; transform: rotate(360deg); } }
+.step.gr::before { border: 0; transform: none; background: conic-gradient(var(--green-500) var(--ring), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+  animation: ring-grow 1.4s cubic-bezier(.45, 0, .25, 1) 1 both; }
+@media (prefers-reduced-motion: reduce) { .step::before, .step.gr::before { animation: none; } }
 .step-c { width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 1px solid var(--gray-100); display: grid; place-items: center; position: relative; }
 .pager { display: flex; justify-content: space-between; align-items: center; } .pg { display: flex; align-items: center; gap: 0; padding: 5px; }
 .pg button { width: 40px; height: 40px; border: 0; background: none; border-radius: 4px; font-size: 15px; font-weight: 600; color: var(--blue-700); display: grid; place-items: center; } .pg button.cur { background: var(--blue-25); border: 1px solid var(--blue-600); } .pg i { width: 20px; text-align: center; font-style: normal; }
